@@ -1,0 +1,36 @@
+pluginManagement {
+    repositories {
+        //mavenLocal()
+        //maven { url = '...' }
+        gradlePluginPortal()
+    }
+}
+
+buildCache {
+    local {
+        directory = new File(rootDir, 'build-cache')
+    }
+}
+
+rootProject.name = 'ReportsMicroservice'
+
+include ':app-service'
+include ':model'
+include ':usecase'
+project(':app-service').projectDir = file('./applications/app-service')
+project(':model').projectDir = file('./domain/model')
+project(':usecase').projectDir = file('./domain/usecase')
+include ':sqs-listener'
+project(':sqs-listener').projectDir = file('./infrastructure/entry-points/sqs-listener')
+include ':metrics'
+project(':metrics').projectDir = file('./infrastructure/helpers/metrics')
+include ':dynamo-db'
+project(':dynamo-db').projectDir = file('./infrastructure/driven-adapters/dynamo-db')
+include ':mapper'
+project(':mapper').projectDir = file('./infrastructure/helpers/mapper')
+include ':exceptions'
+project(':exceptions').projectDir = file('./infrastructure/helpers/exceptions')
+include ':errors'
+project(':errors').projectDir = file('./infrastructure/helpers/errors')
+include ':ecxeptions'
+project(':ecxeptions').projectDir = file('./infrastructure/helpers/ecxeptions')

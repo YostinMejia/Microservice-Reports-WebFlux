@@ -1,0 +1,26 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: "ReportsMicroservice"
+  devtools:
+    add-properties: false
+  h2:
+    console:
+      enabled: true
+      path: "/h2"
+  profiles:
+    active: "${PROFILE}"
+entrypoint:
+  sqs:
+    region: "${AWS_REGION}"
+    endpoint: "${AWS_SQS_DEBT_APPROVED_RESULT_URL}"
+    waitTimeSeconds: "${AWS_SQS_DEBT_APPROVED_RESULT_WAIT_TIME_SECONDS}"
+    maxNumberOfMessages: "${AWS_SQS_DEBT_APPROVED_RESULT_MAX_NUMBER_MESSAGES}"
+    visibilityTimeoutSeconds: "${AWS_SQS_DEBT_APPROVED_RESULTS_VISIBILITY_TIMEOUT_SECONDS}"
+    numberOfThreads: "${AWS_SQS_DEBT_APPROVED_RESULTS_NUMBER_THREADS_CAPACITY}"
+
+aws:
+  region: "${AWS_REGION}"
+  dynamodb:
+    endpoint: "${AWS_DYNAMODB_ENDPOINT}"
