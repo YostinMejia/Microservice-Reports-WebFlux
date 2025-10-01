@@ -28,6 +28,7 @@ public class LoanEntity {
         this.id = id;
     }
 
+    @DynamoDbSecondaryPartitionKey(indexNames = "state-index")
     @DynamoDbAttribute("state")
     public String getState() {
         return state;

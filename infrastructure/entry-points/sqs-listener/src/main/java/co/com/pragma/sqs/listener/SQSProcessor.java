@@ -23,6 +23,7 @@ public class SQSProcessor implements Function<Message, Mono<Void>> {
                 .doOnNext(loan -> log.info("Sqs state received {}", message.body()))
                 .flatMap(loanMapper::createLoanParseBody)
                 .flatMap(loanUseCase::save)
+                .doOnNext(loan -> log.info("Loan saved {}",loan))
                 .then();
 
     }

@@ -15,7 +15,7 @@ import java.util.List;
 
 
 @Repository
-public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*domain model*/, String, LoanEntity /*adapter model*/> implements LoanRepository /* implements Gateway from domain */ {
+public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*domain model*/, String, LoanEntity /*adapter model*/> implements LoanRepository/* implements Gateway from domain */ {
 
     public DynamoDBTemplateAdapter(DynamoDbEnhancedAsyncClient connectionFactory, ObjectMapper mapper) {
         /**
@@ -23,7 +23,7 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*do
          *  super(repository, mapper, d -> mapper.mapBuilder(d,ObjectModel.ObjectModelBuilder.class).build());
          *  Or using mapper.map with the class of the object model
          */
-        super(connectionFactory, mapper, d -> mapper.map(d, Loan.class /*domain model*/), "loans" /*index is optional*/);
+        super(connectionFactory, mapper, d -> mapper.map(d, Loan.class /*domain model*/), "loans", "state-index" /*index is optional*/);
     }
 
     public Mono<List<Loan /*domain model*/>> getEntityBySomeKeys(String partitionKey, String sortKey) {
@@ -33,7 +33,7 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*do
 
     public Mono<List<Loan /*domain model*/>> getEntityBySomeKeysByIndex(String partitionKey, String sortKey) {
         QueryEnhancedRequest queryExpression = generateQueryExpression(partitionKey, sortKey);
-        return queryByIndex(queryExpression /*index is optional if you define in constructor*/);
+        return queryByIndex(queryExpression, "state-index" /*index is optional if you define in constructor*/);
     }
 
     private QueryEnhancedRequest generateQueryExpression(String partitionKey, String sortKey) {
@@ -45,6 +45,9 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*do
 
     @Override
     public Mono<Long> countByState(String state) {
-        return null;
+        QueryEnhancedRequest request = QueryEnhancedRequest.builder()
+                .queryConditional(QueryConditional.keyEqualTo(Key.builder().partitionValue(state).build()))
+                .build();
+        return queryByIndex(request,"state-index").map(List::size).map(Integer::longValue);
     }
 }
