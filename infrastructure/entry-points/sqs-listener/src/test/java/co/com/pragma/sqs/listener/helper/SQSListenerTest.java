@@ -1,6 +1,6 @@
 package co.com.pragma.sqs.listener.helper;
 
-import co.com.pragma.mapper.LoanMapper;
+import co.com.pragma.mapper.mappers.LoanMapper;
 import co.com.pragma.sqs.listener.SQSProcessor;
 import co.com.pragma.sqs.listener.config.SQSProperties;
 import co.com.pragma.usecase.loan.LoanUseCase;

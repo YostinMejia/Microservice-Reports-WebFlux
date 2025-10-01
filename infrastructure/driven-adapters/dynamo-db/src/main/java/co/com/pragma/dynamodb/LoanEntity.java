@@ -9,13 +9,15 @@ public class LoanEntity {
 
     private String id;
     private String state;
+    private Double amount;
 
     public LoanEntity() {
     }
 
-    public LoanEntity(String id, String state) {
+    public LoanEntity(String id, String state, Double amount) {
         this.id = id;
         this.state = state;
+        this.amount = amount;
     }
 
     @DynamoDbPartitionKey
@@ -36,5 +38,14 @@ public class LoanEntity {
 
     public void setState(String state) {
         this.state = state;
+    }
+
+    @DynamoDbAttribute("amount")
+    public Double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(Double amount) {
+        this.amount = amount;
     }
 }

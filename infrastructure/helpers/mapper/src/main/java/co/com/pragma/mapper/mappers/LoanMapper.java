@@ -1,4 +1,4 @@
-package co.com.pragma.mapper;
+package co.com.pragma.mapper.mappers;
 
 import co.com.pragma.errors.exceptions.BusinessException;
 import co.com.pragma.mapper.dto.CreateLoan;
@@ -17,6 +17,7 @@ public class LoanMapper {
                 .map(dto-> Loan.builder()
                         .id(dto.idApplication())
                         .state(dto.state())
+                        .amount(dto.loanAmount())
                         .build())
                 .onErrorMap(e -> new BusinessException(ValidationErrorMessages.CREATE_LOAN_JSON_PARSE_FAILED));
     }

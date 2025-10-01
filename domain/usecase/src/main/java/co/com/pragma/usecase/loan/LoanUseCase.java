@@ -17,4 +17,8 @@ public class LoanUseCase {
     public Mono<Long> countByState(String state){
         return loanRepository.countByState(state);
     }
+
+    public Mono<Double> totalLoansAmount(String state){
+        return loanRepository.totalLoansAmount(state);
+    }
 }

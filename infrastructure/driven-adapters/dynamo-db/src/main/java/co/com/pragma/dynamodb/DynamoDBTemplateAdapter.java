@@ -5,6 +5,7 @@ import co.com.pragma.model.loan.Loan;
 import co.com.pragma.model.loan.gateways.LoanRepository;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedAsyncClient;
 import software.amazon.awssdk.enhanced.dynamodb.Key;
@@ -45,9 +46,22 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Loan /*do
 
     @Override
     public Mono<Long> countByState(String state) {
+        return findByState(state).map(List::size).map(Integer::longValue);
+    }
+
+    @Override
+    public Mono<Double> totalLoansAmount(String state) {
+        return findByState(state).map(
+                loans -> loans.stream().mapToDouble(Loan::getAmount).sum()
+        );
+    }
+
+
+    public Mono<List<Loan>> findByState(String state) {
         QueryEnhancedRequest request = QueryEnhancedRequest.builder()
                 .queryConditional(QueryConditional.keyEqualTo(Key.builder().partitionValue(state).build()))
                 .build();
-        return queryByIndex(request,"state-index").map(List::size).map(Integer::longValue);
+        return queryByIndex(request, "state-index");
     }
+
 }

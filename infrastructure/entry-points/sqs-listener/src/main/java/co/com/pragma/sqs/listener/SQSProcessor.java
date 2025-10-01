@@ -1,6 +1,6 @@
 package co.com.pragma.sqs.listener;
 
-import co.com.pragma.mapper.LoanMapper;
+import co.com.pragma.mapper.mappers.LoanMapper;
 import co.com.pragma.usecase.loan.LoanUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
